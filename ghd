@@ -36,4 +36,3 @@ for line in $LINES; do
                 aria2c -x 10 -j 10 -k 1M $line -o $filen
         fi
 done
-
