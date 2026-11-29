@@ -20,7 +20,6 @@ if [ ! "$REP" ]; then
                 echo "dialog err"
                 exit 1
         fi
-        
 fi
 CMD="curl https://api.github.com/repos/$REP/releases/latest | grep browser_download_url | cut -d'\"' -f4"
 LINES=$(eval $CMD)
