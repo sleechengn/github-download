@@ -6,14 +6,20 @@ if [ ! "$REP" ]; then
                         apt install -y dialog
                 fi
         fi
-        REP=$(dialog --title "repository" \
-                   --inputbox "repository:" 8 45 "" \
-                   3>&1 1>&2 2>&3)
-        ERR=$?
-        if [ ! $ERR -eq 0 ] || [ ! "$REP" ]; then
-                echo "no"
+        if command -v dialog > /dev/null 2>&1; then
+                REP=$(dialog --title "repository" \
+                        --inputbox "repository:" 8 45 "" \
+                        3>&1 1>&2 2>&3)
+                ERR=$?
+                if [ ! $ERR -eq 0 ] || [ ! "$REP" ]; then
+                        echo "no"
+                        exit 1
+                fi
+        else
+                echo "dialog err"
                 exit 1
         fi
+        
 fi
 #curl -s https://api.github.com/repos/$REP/releases/latest | grep browser_download_url | cut -d'"' -f4|xargs -i aria2c -x 10 -j 10 -k 1M {}
 CMD="curl https://api.github.com/repos/$REP/releases/latest | grep browser_download_url | cut -d'\"' -f4"
